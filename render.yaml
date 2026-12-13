@@ -1,0 +1,17 @@
+# Plano (Blueprint) para publicar la plataforma en Render.
+# Todo el código está dentro de la carpeta «plataforma»: por eso aparece rootDir.
+services:
+  - type: web
+    name: materias-pendientes
+    runtime: python
+    rootDir: plataforma
+    plan: free                  # Plan de prueba: los datos NO se conservan (se borran al dormirse o reiniciarse). Ver README.
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: CLAVE_INSTALACION
+        sync: false             # Render te la pide una sola vez, al crear el servicio. Inventá una de 12 caracteres o más.
+      - key: CORREO_EN_CONSOLA
+        value: "1"              # Mientras no haya un servidor de correo, los códigos aparecen en la pestaña «Logs» de Render.

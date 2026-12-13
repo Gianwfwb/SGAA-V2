@@ -1,0 +1,17 @@
+# Bases de datos: tienen datos personales, nunca se suben al repositorio
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Archivos que genera Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secretos
+.env
+*.env
+
+# Capturas que genera la prueba en navegador
+capturas/
