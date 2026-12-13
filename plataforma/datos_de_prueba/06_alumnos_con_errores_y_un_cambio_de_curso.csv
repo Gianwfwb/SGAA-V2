@@ -1,0 +1,10 @@
+﻿Apellido;Nombre;DNI;Curso;Correo electrónico
+Mendoza;Ariel;990000101;1°1;
+Sandoval;Irina;990000102;2°2;
+Rivas;Tobías;;1°2;
+Cortés;Nahuel;99000O103;1°2;
+Vega;Luna;990000104;9°9;
+Mendoza;Ariel (repetido);990000101;1°1;
+Peralta;Ciro;990000105;1°1;correo-sin-arroba
+;;990000106;1°1;
+Domínguez;Valentina;990000001;2°2;

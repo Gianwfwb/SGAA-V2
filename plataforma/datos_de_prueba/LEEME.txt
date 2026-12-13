@@ -1,0 +1,85 @@
+ARCHIVOS DE PRUEBA (100 % FICTICIOS)
+=====================================
+
+Todos los nombres, DNI (desde 990000001) y correos (@piloto.test y @demo.test) son inventados.
+No hay ningún dato real de ninguna persona. Los correos @...test no existen: nadie recibe nada.
+
+Hay dos juegos de archivos:
+
+  A) 01 a 13  -> para la «Escuela Piloto», una escuela que creás vos desde cero (sirve para probar los importadores).
+  B) demo_01 y demo_02 -> para la «Escuela de demostración», que ya viene hecha con una cuenta por rol.
+
+Estos archivos están probados: si dejaran de dar el resultado que se describe acá, fallaría una prueba automática
+(test_datos_de_prueba.py).
+
+
+A) ESCUELA PILOTO (la creás con la cuenta Owner)
+------------------------------------------------
+Owner -> Instituciones -> «Añadir institución»:
+  - Nombre: Escuela Piloto (datos ficticios)
+  - Cantidad de años: 2          - Divisiones: 2 en el 1.º año y 2 en el 2.º año (quedan 1.º 1.ª, 1.º 2.ª, 2.º 1.ª y 2.º 2.ª)
+  - Nombre de las divisiones: «Con números»     - Régimen: «Dos cuatrimestres»
+  - Director o directora: un nombre, un correo inventado (por ejemplo director@piloto.test) y una contraseña de 10 caracteres o más.
+Después entrá con esa cuenta de director y usá el menú «Alumnos», «Profesores», «Preceptores» y «Directivos»,
+botón «Importar». Importá en este orden.
+
+  Archivo                                          Dónde se importa   Qué tenés que ver
+  -----------------------------------------------  -----------------  ---------------------------------------------------------------
+  01_alumnos_curso_junto.csv                       Alumnos            16 alumnos nuevos. El curso se toma de la columna «Curso» (1°1, 1°2, 2°1, 2°2).
+                                                                      Antes de confirmar se ve cómo quedará cada fila.
+                                                                      Solo el primero tiene correo (los demás se registran con un código).
+  02_alumnos_anio_y_division.xlsx                  Alumnos            8 alumnos nuevos. Tiene títulos arriba y las columnas «Apellido y nombre», «Documento»,
+                                                                      «Año» y «División» separadas: la plataforma lo reconoce sola y arma el curso.
+                                                                      Con este archivo y el anterior queda 6 alumnos por curso (24 en total).
+  03_profesores.xlsx                               Profesores         7 profesores y 20 asignaciones (materia + curso). Las materias se crean solas:
+                                                                      no hace falta cargarlas antes a mano. Inglés lo dictan dos profesores, uno por curso.
+  04_preceptores.csv                               Preceptores        2 preceptores con sus cursos fijados (Elena Ríos: 1.º 1.ª y 1.º 2.ª; Pablo Acosta: 2.º 1.ª y 2.º 2.ª).
+  05_directivos.csv                                Directivos         1 directiva (Marcela Ferreyra).
+  06_alumnos_con_errores_y_un_cambio_de_curso.csv  Alumnos            (importar DESPUÉS de 01) 2 nuevos, 1 que cambia de curso (Valentina Domínguez pasa de 1.º 1.ª
+                                                                      a 2.º 2.ª) y 6 filas con error explicado (DNI faltante, curso inexistente, DNI repetido,
+                                                                      correo inválido, falta el nombre). Lo correcto se importa y lo dudoso queda afuera.
+
+Si importás dos veces el mismo archivo no se duplica nadie: la segunda vez todas las filas figuran en «Ya estaban cargadas».
+
+PLANILLAS DE NOTAS (las carga una preceptora, no la dirección)
+  Para cargar planillas en la Escuela Piloto hace falta una preceptora que ya haya creado su cuenta:
+  importá 04_preceptores.csv, tomá el código de activación que muestra la importación y registrate como
+  Elena Ríos desde «Registrarme» (DNI 990200001). Si no tenés un correo real, el código de verificación del correo
+  aparece en la ventana negra del servidor (en tu computadora) o en «Logs» de Render.
+  Entrá a «Planillas de notas», elegí el período, subí el archivo y revisá la vista previa antes de guardar.
+
+  Archivo                                          Período            Qué tenés que ver
+  -----------------------------------------------  -----------------  ---------------------------------------------------------------
+  07_planilla_1er_cuatrimestre_1-1.xlsx            1.er cuatrimestre  Detecta sola que es 1.º 1.ª (por el título). 29 notas leídas y 1 sin cargar (Biología):
+                                                                      se guarda igual y el curso queda «Incompleto». Una nota que falta NO es un aplazo.
+  08_planilla_1er_cuatrimestre_1-2.csv             1.er cuatrimestre  CSV con un título arriba. Detecta 1.º 2.ª. Completa (30 notas).
+  09_planilla_1er_cuatrimestre_2-1.xlsx            1.er cuatrimestre  Detecta 2.º 1.ª. Completa (30 notas).
+  10_planilla_1er_cuatrimestre_2-2_sin_dni.csv     1.er cuatrimestre  No trae DNI ni curso: los alumnos se reconocen por el nombre y el curso (2.º 2.ª) se elige a mano.
+  11_planilla_2do_cuatrimestre_1-1.xlsx            2.º cuatrimestre   Mateo Lucero queda con Matemática pendiente (sacó 4 y 7) y con Historia pendiente (5 y 3): debe recuperarlas.
+  12_planilla_diciembre_1-1.xlsx                   Diciembre          Mesa de diciembre: Mateo aprueba Matemática (7) y desaprueba Historia (4): puede volver a rendir en febrero.
+  13_planilla_febrero_1-1.xlsx                     Febrero / marzo    Mateo desaprueba Historia otra vez (3): pasa a «Materia previa».
+  Cargalas en este orden (07, 11, 12, 13 son el recorrido completo de un alumno; 08, 09 y 10 completan los otros cursos).
+
+  Cómo se detecta el curso (no es inteligencia artificial, son reglas): primero se busca en los títulos de arriba un
+  curso escrito como «1°1» o «2º B». Si el archivo no lo dice pero trae una columna de DNI, se deduce de los alumnos:
+  hace falta que al menos 2 DNI sean de alumnos cargados y que sean el 80 % o más de los que figuran en la planilla.
+  Si no hay certeza no se elige nada: la pantalla avisa «No encontré el curso dentro del archivo» y lo elegís vos.
+
+  Lo que NO debe pasar: si cargás una planilla en un curso que no corresponde, o con un DNI que no es del curso,
+  la plataforma la rechaza, marca las filas en rojo y no guarda nada. Probalo: cargá 07 (que es de 1.º 1.ª) con otro
+  curso elegido a mano.
+
+
+B) ESCUELA DE DEMOSTRACIÓN (ya hecha, con una cuenta por rol)
+--------------------------------------------------------------
+La crea el Owner con un botón: menú «Escuela de demostración». Muestra una contraseña única para todas las
+cuentas de prueba y las pantallas de cada rol ya con datos. Estos dos archivos los carga la preceptora
+(preceptora@demo.test) en «Planillas de notas», período «2.º cuatrimestre»:
+
+  demo_01_planilla_2do_cuatrimestre_1-2.xlsx          Detecta 1.º 2.ª (el curso que tenía la planilla vencida). 24 notas, todo en orden.
+                                                      Guardala: el curso pasa de «Vencida» a «Cargada», cinco alumnos pasan de «sin datos» a «aprobada»
+                                                      en Matemática y Camila Rojas sigue pendiente (sacó 4).
+  demo_02_planilla_2do_cuatrimestre_1-1_completa.xlsx Detecta 1.º 1.ª (el curso con la planilla incompleta). 40 notas. Al guardarla el curso queda
+                                                      «Cargada»; no cambia ninguna nota que ya estuviera cargada.
+
+No uses los archivos 01 a 13 en la escuela de demostración: son para la Escuela Piloto (los cursos y los DNI son otros).
